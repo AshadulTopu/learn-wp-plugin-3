@@ -122,27 +122,68 @@ class Advance_Plugin_Admin
 			'Dashboard', // Page Title
 			'Dashboard', // Menu Title
 			'manage_options', // Capability
-			'book-management-dashboard', // Menu Slug
-			array($this, 'book_management_dashboard') // Callback Function
+			// 'book-management-dashboard', // Menu Slug
+			'book-management',
+			// array($this, 'book_management_dashboard') // Callback Function
+			array($this, 'book_management'),
+		);
+
+		add_submenu_page(
+			'book-management', // Parent Slug
+			'Create Book', // Page Title
+			'Create Book', // Menu Title
+			'manage_options', // Capability
+			'create-book', // Menu Slug
+			array($this, 'create_book') // Callback Function
+		);
+
+		add_submenu_page(
+			'book-management', // Parent Slug
+			'Book List', // Page Title
+			'Book List', // Menu Title
+			'manage_options', // Capability
+			'book-list', // Menu Slug
+			array($this, 'book_list') // Callback Function
 		);
 	}
 
 	public function book_management()
 	{
 		?>
-				<div class="wrap">
-					<h1>Book Management</h1>
-					<p>Welcome to the admin page of the Book Management plugin!</p>
-				</div>
-				<?php
+		<div class="wrap">
+			<h1>Book Management</h1>
+			<p>Welcome to the admin page of the Book Management plugin!</p>
+		</div>
+		<?php
 	}
 
 	public function book_management_dashboard()
 	{
 		?>
 		<div class="wrap">
-			<h1>Book Management</h1>
-			<p>Welcome to the admin page of the Book Management plugin!</p>
+			<h1>Book Management Dashboard</h1>
+			<p>Welcome to the admin dashboard of the Book Management plugin!</p>
+		</div>
+		<?php
+	}
+
+
+	public function create_book()
+	{
+		?>
+		<div class="wrap">
+			<h1>Create Book</h1>
+			<p>Welcome to the create book page of the Book Management plugin!</p>
+		</div>
+		<?php
+	}
+
+	public function book_list()
+	{
+		?>
+		<div class="wrap">
+			<h1>Book List</h1>
+			<p>Welcome to the book list page of the Book Management plugin!</p>
 		</div>
 		<?php
 	}
